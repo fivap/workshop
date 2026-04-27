@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Воркшоп: Создаём веб-страницы и инфографику с помощью ИИ</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet"/>
+<script src="https://picture-search.skywork.ai/aippt/static/tailwindcss.com"></script>
+
+<style>
+/* Базовые стили для объединенного документа */
+* {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #E5E7EB;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1E293B;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 0;
+    overflow-y: auto;
+}
+
+/* Контейнер для каждого слайда */
+.slide-frame {
+    width: 1280px;
+    min-height: 720px; /* Замените height на min-height */
+    height: auto;      /* Добавьте это */
+    background-color: #F8F9FA;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: visible; /* Замените hidden на visible */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Унифицированные заголовки для всех слайдов */
+.title-section-wrapper, .title-section-container, .title-header-wrapper, .title-header-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 40px 60px 24px 60px;
+    padding: 0;
+    border-left: 4px solid #6366F1;
+    padding-left: 20px;
+}
+
+.title-functional-tag, .title-tag-box, .title-tag-label, .title-block-tag, .title-tag-element, .title-tag-badge, .title-tag-block {
+    background-color: rgba(99, 102, 241, 0.1);
+    color: #6366F1;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    align-self: flex-start;
+}
+
+.title-main-heading, .title-heading-text, .title-block-heading, .title-heading-element {
+    font-weight: 800;
+    font-size: 32px;
+    color: #1E293B;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.title-sub-description {
+    font-size: 18px;
+    color: #64748B;
+    max-width: 900px;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+/* Корневые классы слайдов */
+.workshop-cover-root, .workshop-slide-root, .slide-root-container, .cyrillic-slide-root {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Стили Слайда 1 --- */
+.main-layout-split { display: flex; flex-direction: row; gap: 40px; padding: 60px; width: 100%; height: 100%; }
+.left-content-area { width: 45%; display: flex; flex-direction: column; justify-content: center; }
+.right-image-area { width: 55%; display: flex; align-items: center; justify-content: center; }
+.badge-category-tag { background-color: rgba(99, 102, 241, 0.1); color: #6366F1; font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: 2px; padding: 6px 16px; border-radius: 6px; align-self: flex-start; }
+.cover-main-heading { font-weight: 800; font-size: 56px; line-height: 1.1; color: #1E293B; margin: 0; }
+.subtitle-text-block { font-size: 22px; color: #64748B; line-height: 1.5; margin: 0; max-width: 90%; margin-top: 20px;}
+.meta-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.meta-detail-box { background-color: #FFF; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+.meta-label-text { font-size: 14px; color: #94A3B8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-weight: 600; }
+.meta-value-text { font-size: 18px; color: #1E293B; font-weight: 600; }
+.image-visual-frame { width: 120%; height: 520px; border-radius: 26px; overflow: hidden; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+.image-visual-frame img { width: 100%; height: 100%; object-fit: cover; }
+.footer-highlights-bar { margin-top: auto; display: flex; gap: 32px; padding-top: 24px; }
+.highlight-item-pill { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #475569; }
+.highlight-dot-marker { width: 8px; height: 8px; background-color: #10B981; border-radius: 50%; }
+
+/* --- Стили Слайда 2 --- */
+.workshop-main-content { display: flex; flex: 1; padding: 0 60px 40px 60px; gap: 32px; align-items: stretch; }
+.left-column-intro { flex: 2; display: flex; flex-direction: column; gap: 24px; justify-content: center; }
+.right-column-goals { flex: 3; display: flex; flex-direction: column; gap: 20px; justify-content: center; }
+.info-card-container { background-color: #FFF; padding: 24px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); border: 1px solid rgba(0, 0, 0, 0.05); flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.audience-list-wrapper { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; list-style: none; padding: 0; }
+.audience-tag-item { background-color: #F1F5F9; color: #475569; padding: 8px 16px; border-radius: 100px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.card-title-header { font-size: 18px; font-weight: 800; color: #6366F1; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+.card-description-text { font-size: 16px; line-height: 1.6; color: #475569; margin: 0; }
+.goal-step-item { display: flex; gap: 16px; align-items: flex-start; padding: 16px; background-color: #FFF; border-radius: 12px; border: 1px solid rgba(0, 0, 0, 0.05); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02); flex: 1; }
+.goal-icon-box { width: 48px; height: 48px; background-color: rgba(16, 185, 129, 0.1); color: #10B981; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.goal-content-box { display: flex; flex-direction: column; gap: 4px; }
+.goal-label-text { font-weight: 800; font-size: 17px; color: #1E293B; }
+.goal-subtext-info { font-size: 14px; color: #64748B; line-height: 1.4; }
+.workshop-meta-info { display: flex; gap: 40px; margin-top: 12px; }
+.meta-item-box { display: flex; align-items: center; gap: 10px; color: #64748B; font-size: 14px; font-weight: 600; }
+.meta-icon-styled { color: #6366F1; }
+
+/* --- Стили Слайда 3 --- */
+.content-layout-wrapper { display: flex; flex: 1; gap: 40px; padding: 0 60px 40px 60px; align-items: stretch; }
+.left-content-column { display: flex; flex-direction: column; justify-content: center; flex: 1; gap: 24px; }
+.right-content-column { display: flex; flex-direction: column; justify-content: center; flex: 1; }
+.vibe-feature-card { background-color: #FFF; border-radius: 16px; padding: 32px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); border: 1px solid rgba(0, 0, 0, 0.05); }
+.vibe-intro-text { font-size: 20px; line-height: 1.6; color: #334155; margin-bottom: 24px; }
+.vibe-highlights-list { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+.vibe-highlight-item { display: flex; align-items: flex-start; gap: 16px; }
+.vibe-icon-wrapper { width: 44px; height: 44px; background-color: rgba(99, 102, 241, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #6366F1; font-size: 18px; flex-shrink: 0; }
+.vibe-item-content { display: flex; flex-direction: column; gap: 4px; }
+.vibe-item-title { font-weight: 600; font-size: 18px; color: #1E293B; }
+.vibe-item-desc { font-size: 15px; color: #64748B; line-height: 1.4; }
+.image-visual-container { height: 480px; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.1); }
+.vibe-coding-image { width: 100%; height: 100%; object-fit: cover; }
+.vibe-trend-badge { display: inline-flex; align-items: center; gap: 8px; background-color: #10B981; color: white; padding: 6px 16px; border-radius: 50px; font-size: 13px; font-weight: 600; margin-top: 16px; }
+
+/* --- Стили Слайда 4 --- */
+.content-main-layout { flex: 1; padding: 0 60px 40px 60px; display: flex; flex-direction: column; justify-content: center; }
+.tools-comparison-row { display: flex; gap: 24px; align-items: stretch; width: 100%; flex: 1;}
+.tool-info-card { flex: 1; background-color: #FFF; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); border: 1px solid rgba(226, 232, 240, 0.8); }
+.tool-header-block { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.tool-icon-container { width: 48px; height: 48px; background-color: rgba(99, 102, 241, 0.05); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #6366F1; font-size: 24px; }
+.tool-name-text { font-size: 24px; font-weight: 800; color: #1E293B; }
+.tool-feature-list { list-style: none; display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; flex: 1; }
+.tool-feature-item { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; color: #475569; line-height: 1.4; }
+.tool-feature-item i { color: #10B981; font-size: 14px; margin-top: 4px; }
+.tool-usecase-badge { background-color: #F1F5F9; color: #64748B; font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 6px; text-align: center; margin-top: auto; }
+.tool-card-item-grok .tool-icon-container { background-color: rgba(30, 41, 59, 0.05); color: #1E293B; }
+.tool-card-item-perplexity .tool-icon-container { background-color: rgba(16, 185, 129, 0.05); color: #10B981; }
+
+/* --- Стили Слайда 5 --- */
+.formula-grid-container { display: flex; gap: 24px; align-items: stretch; margin-bottom: 20px;}
+.prompt-component-card { flex: 1; background-color: #FFF; border-radius: 12px; padding: 20px 24px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); display: flex; flex-direction: column; gap: 10px; border: 1px solid rgba(0, 0, 0, 0.05); }
+.card-icon-wrapper { width: 48px; height: 48px; background-color: rgba(99, 102, 241, 0.1); color: #6366F1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.card-title-text { font-weight: 800; font-size: 20px; color: #1E293B; }
+.template-section-box { background-color: #1E293B; border-radius: 12px; padding: 20px 24px; color: #E2E8F0; font-family: "Fira Code", monospace; font-size: 14px; line-height: 1.5; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); border-left: 4px solid #10B981; flex: 1;}
+.template-label-badge { font-family: "Inter", sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #10B981; margin-bottom: 12px; display: block; letter-spacing: 0.5px; }
+.code-comment-line { color: #94A3B8; }
+.code-key-text { color: #6366F1; }
+.code-value-text { color: #10B981; }
+
+/* --- Стили Слайда 6 --- */
+.slide-content-description { margin: 0 60px 32px 60px; font-size: 18px; color: #64748B; max-width: 900px; line-height: 1.5; }
+.strategy-columns-wrapper { display: flex; flex-direction: row; align-items: stretch; gap: 24px; padding: 0 60px; margin-bottom: 40px; }
+.strategy-step-column { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.strategy-step-card { background-color: #FFF; border-radius: 12px; padding: 32px 24px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); border: 1px solid #E2E8F0; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.strategy-step-header { display: flex; align-items: center; gap: 12px; }
+.strategy-step-icon { width: 48px; height: 48px; background-color: rgba(99, 102, 241, 0.1); color: #6366F1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.strategy-step-icon.alt-color { background-color: rgba(16, 185, 129, 0.1); color: #10B981; }
+.strategy-step-title { font-size: 20px; font-weight: 700; color: #1E293B; }
+.strategy-step-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.strategy-step-item { font-size: 15px; line-height: 1.4; color: #475569; display: flex; align-items: flex-start; gap: 10px; }
+.strategy-step-item i { font-size: 12px; margin-top: 4px; color: #94A3B8; }
+.slide-footer-note { margin: auto 60px 40px 60px; padding: 16px 24px; background-color: #FFF; border-radius: 8px; border-left: 4px solid #10B981; display: flex; align-items: center; gap: 16px; }
+.slide-footer-note i { color: #10B981; font-size: 20px; }
+.slide-footer-text { font-size: 16px; font-weight: 500; color: #1E293B; }
+.slide-footer-text span { color: #64748B; font-weight: 400; }
+
+/* --- Стили Слайда 7 --- */
+.content-column-left, .content-column-right { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.error-card-item { background-color: #FFF; border-radius: 12px; padding: 20px 24px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); display: flex; flex-direction: column; gap: 16px; flex: 1; border: 1px solid rgba(0, 0, 0, 0.05); }
+.error-card-header { display: flex; align-items: center; gap: 15px; }
+.error-card-icon { width: 48px; height: 48px; background-color: rgba(99, 102, 241, 0.1); color: #6366F1; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 19px; }
+.error-card-title { font-size: 20px; font-weight: 700; color: #1E293B; }
+.error-card-description { font-size: 14px; line-height: 1.6; color: #475569; margin-bottom: 10px; }
+.error-card-fix { margin-top: auto; background-color: rgba(16, 185, 129, 0.08); border-left: 3px solid #10B981; padding: 8px 14px; border-radius: 4px; }
+.fix-label { font-size: 11px; font-weight: 800; color: #10B981; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; display: block; }
+.fix-text { font-size: 13px; color: #1E293B; font-weight: 600; }
+.error-card-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.list-item-row { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: #64748B; }
+.list-item-bullet { color: #6366F1; font-size: 9px; padding-top: 4px; }
+
+/* --- Стили Слайда 8 --- */
+.cards-grid-container { display: flex; gap: 32px; align-items: stretch; width: 100%; }
+.infographic-feature-card { flex: 1; background-color: #FFF; border-radius: 16px; padding: 32px 40px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); border: 1px solid rgba(226, 232, 240, 0.8); }
+.card-content-title { font-size: 22px; font-weight: 700; color: #1E293B; line-height: 1.3; }
+.card-content-text { font-size: 16px; color: #475569; line-height: 1.6; }
+.transition-accent-bar { margin-top: 38px; padding: 19px 24px; background: linear-gradient(90deg, rgba(99, 102, 241, 0.05) 0%, rgba(16, 185, 129, 0.05) 100%); border-radius: 12px; border: 1px dashed rgba(99, 102, 241, 0.3); display: flex; align-items: center; gap: 20px; }
+.accent-bar-label { font-weight: 600; color: #6366F1; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+.accent-bar-content { font-size: 16px; font-weight: 500; color: #1E293B; }
+.accent-bar-icon { color: #10B981; }
+
+/* --- Стили Слайда 9 --- */
+.summary-description-text { font-size: 18px; color: #475569; line-height: 1.5; max-width: 900px; margin-bottom: 20px; }
+.tool-card-column { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.tool-card-container { background-color: #FFF; border-radius: 16px; padding: 32px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.05); flex: 1; display: flex; flex-direction: column; }
+.feature-check-icon { color: #10B981; margin-top: 4px; font-size: 14px; }
+.pro-badge-label { font-size: 12px; background-color: #6366F1; color: white; padding: 2px 8px; border-radius: 4px; margin-left: 8px; text-transform: uppercase; font-weight: 600; }
+
+/* --- Стили Слайда 10 --- */
+.cyrillic-layout-wrapper { display: flex; flex: 1; margin: 0 60px 40px 60px; gap: 32px; align-items: stretch; }
+.cyrillic-left-column, .cyrillic-right-column { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.cyrillic-content-card { background-color: #FFF; border-radius: 12px; padding: 24px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); flex: 1; display: flex; flex-direction: column; }
+.cyrillic-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.cyrillic-card-icon { color: #6366F1; font-size: 20px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background-color: rgba(99, 102, 241, 0.05); border-radius: 8px; }
+.cyrillic-card-title { font-size: 18px; font-weight: 700; color: #1E293B; }
+.cyrillic-feature-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.cyrillic-list-item { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.5; color: #475569; }
+.cyrillic-check-icon { color: #10B981; font-size: 14px; margin-top: 4px; }
+.cyrillic-code-snippet { background-color: #1E293B; color: #10B981; padding: 12px 16px; border-radius: 8px; font-family: "JetBrains Mono", monospace; font-size: 13px; margin: 12px 0; line-height: 1.4; border-left: 3px solid #6366F1; }
+.cyrillic-font-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.cyrillic-font-tag { background-color: #F1F5F9; color: #475569; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid #E2E8F0; }
+.cyrillic-quote-box { background-color: rgba(16, 185, 129, 0.05); border: 1px dashed #10B981; padding: 12px; border-radius: 8px; margin-top: 12px; font-style: italic; font-size: 14px; color: #065F46; }
+
+/* --- Стили Слайда 11 --- */
+.algorithm-grid-container { flex: 1; display: flex; flex-direction: row; align-items: stretch; gap: 24px; margin: 0 60px 60px 60px; }
+.step-item-card { flex: 1; background-color: #FFF; border-radius: 12px; padding: 32px 24px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); display: flex; flex-direction: column; justify-content: center; border: 1px solid rgba(226, 232, 240, 0.8); }
+.step-badge-indicator { font-size: 12px; font-weight: 800; color: #6366F1; text-transform: uppercase; margin-bottom: 16px; letter-spacing: 1px; }
+.step-icon-box { width: 56px; height: 56px; background-color: rgba(99, 102, 241, 0.05); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; color: #6366F1; font-size: 24px; }
+.step-title-text { font-size: 20px; font-weight: 800; color: #1E293B; margin-bottom: 16px; }
+.step-list-wrapper { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.step-list-item { font-size: 15px; line-height: 1.5; color: #475569; display: flex; align-items: flex-start; gap: 10px; }
+.step-list-bullet { color: #10B981; font-size: 12px; margin-top: 4px; }
+.algorithm-footer-note { margin: 0 60px 40px 60px; padding: 16px 24px; background-color: rgba(16, 185, 129, 0.05); border-radius: 8px; border-left: 4px solid #10B981; display: flex; align-items: center; gap: 16px; }
+.algorithm-footer-text { font-size: 14px; color: #065F46; font-weight: 500; }
+
+/* --- Стили Слайда 12 --- */
+.left-editor-column, .right-checklist-column { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.content-card-block { background-color: #FFF; border-radius: 12px; padding: 32px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); border: 1px solid rgba(0, 0, 0, 0.05); flex: 1; }
+.card-header-group { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.card-icon-box { width: 40px; height: 40px; background-color: rgba(99, 102, 241, 0.1); color: #6366F1; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 20px; }
+.card-title-text { font-size: 20px; font-weight: 800; color: #1E293B; }
+.instruction-list-container { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+.instruction-item-row { display: flex; gap: 16px; align-items: flex-start; }
+.instruction-number-bullet { background-color: #6366F1; color: #FFF; min-width: 28px; height: 28px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 14px; font-weight: 800; flex-shrink: 0; }
+.instruction-content-box { display: flex; flex-direction: column; gap: 4px; }
+.instruction-label-text { font-size: 16px; font-weight: 600; color: #1E293B; }
+.instruction-description-text { font-size: 14px; color: #64748B; line-height: 1.5; }
+.checklist-items-container { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.checklist-item-entry { display: flex; align-items: flex-start; gap: 16px; padding: 12px; background-color: #F8F9FA; border-radius: 8px; border-left: 4px solid #10B981; }
+.checklist-check-icon { color: #10B981; font-size: 18px; margin-top: 2px; }
+.checklist-text-content { font-size: 15px; font-weight: 500; color: #1E293B; line-height: 1.4; }
+.checklist-subtext-note { font-size: 12px; color: #64748B; font-weight: 400; margin-top: 2px; }
+.prompt-snippet-box { background-color: #1E293B; color: #10B981; padding: 10px 14px; border-radius: 6px; font-family: "Courier New", Courier, monospace; font-size: 13px; margin-top: 8px; }
+
+/* --- Стили Слайда 13 --- */
+.workshop-content-wrapper { flex: 1; display: flex; gap: 32px; margin: 0 60px 40px 60px; align-items: stretch; }
+.workshop-timeline-column { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+.workshop-schedule-card { background-color: #FFF; border-radius: 12px; padding: 24px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); display: flex; align-items: center; gap: 20px; flex: 1; border: 1px solid rgba(226, 232, 240, 0.8); flex-direction: column; align-items: flex-start; }
+.workshop-card-icon-box { width: 56px; height: 56px; background-color: rgba(99, 102, 241, 0.05); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #6366F1; font-size: 24px; }
+.workshop-card-text-content { flex: 1; display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.workshop-card-time-badge { font-size: 12px; font-weight: 600; color: #10B981; background-color: rgba(16, 185, 129, 0.1); padding: 4px 10px; border-radius: 100px; width: fit-content; margin-bottom: 8px; text-transform: uppercase; }
+.workshop-card-title { font-size: 20px; font-weight: 800; color: #1E293B; margin: 0; margin-bottom: 8px; }
+.workshop-card-description { font-size: 15px; color: #475569; line-height: 1.5; margin: 0; margin-bottom: 16px; }
+.workshop-footer-note { margin: 0 60px 40px 60px; display: flex; align-items: center; gap: 8px; color: #64748B; font-size: 14px; font-weight: 500; }
+.workshop-footer-note i { color: #6366F1; }
+.quest-code-box { background-color: #1E293B; color: #10B981; padding: 16px; border-radius: 8px; font-family: "JetBrains Mono", monospace; font-size: 13px; line-height: 1.5; width: 100%; border-left: 4px solid #6366F1; white-space: pre-wrap; }
+
+/* --- Стили Слайда 14 --- */
+.insight-content-main { flex: 1; padding: 0 60px 32px 60px; display: flex; flex-direction: column; justify-content: center; gap: 19px; }
+.insight-row-top { display: flex; gap: 19px; width: 100%; }
+.insight-row-bottom { display: flex; gap: 19px; width: 100%; justify-content: center; padding: 0 10%; }
+.insight-summary-card { background-color: #FFF; border-radius: 16px; padding: 19px 24px; display: flex; flex-direction: column; gap: 13px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); border: 1px solid rgba(0, 0, 0, 0.05); flex: 1; }
+.insight-icon-container { width: 48px; height: 48px; background-color: rgba(99, 102, 241, 0.08); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #6366F1; }
+.insight-text-title { font-size: 18px; font-weight: 800; color: #1E293B; line-height: 1.3; }
+.insight-text-description { font-size: 15px; font-weight: 400; color: #475569; line-height: 1.5; }
+.insight-highlight-text { color: #6366F1; font-weight: 600; }
+.insight-success-text { color: #10B981; font-weight: 600; }
+.insight-footer-note { margin-top: 8px; padding: 10px 20px; background-color: #FFF; border-radius: 8px; border-left: 4px solid #10B981; display: flex; align-items: center; gap: 12px; }
+.insight-footer-text { font-size: 14px; color: #64748B; font-style: italic; }
+
+</style>
+</head>
+<body>
+
+<div class="slide-frame">
+  <div class="workshop-cover-root">
+    <div class="main-layout-split">
+      <div class="left-content-area">
+        <div class="title-section-container" style="border:none; padding:0; margin:0;">
+          <div class="badge-category-tag">Практический воркшоп</div>
+          <h1 class="cover-main-heading">Создаём веб-страницы и инфографику с помощью ИИ</h1>
+          <p class="subtitle-text-block">Освойте современный стек инструментов для быстрой разработки и профессиональной визуализации данных в игровом формате.</p>
+        </div>
+        <div class="meta-info-grid">
+          <div class="meta-detail-box">
+            <div class="meta-label-text">Режим</div>
+            <div class="meta-value-text">Геймифицированный квест</div>
+          </div>
+          <div class="meta-detail-box">
+            <div class="meta-label-text">Формат</div>
+            <div class="meta-value-text">Живые демо + Практика</div>
+          </div>
+        </div>
+        <div class="footer-highlights-bar">
+          <div class="highlight-item-pill"><div class="highlight-dot-marker"></div>Вайб-кодинг</div>
+          <div class="highlight-item-pill"><div class="highlight-dot-marker"></div>Промпт-инжиниринг</div>
+          <div class="highlight-item-pill"><div class="highlight-dot-marker"></div>Игровые механики</div>
+        </div>
+      </div>
+      <div class="right-image-area">
+        <div class="image-visual-frame">
+          <img alt="AI Technology Background" src="https://remanga.org/media/posts/mem-prosto-mem-87014013/attachment_02ad34d2b72b4d7c.webp"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-frame">
+  <div class="workshop-slide-root">
+    <div class="title-section-wrapper">
+      <div class="title-tag-element">Программа воркшопа</div>
+      <h2 class="title-main-heading">Концепция и игровые задачи</h2>
+    </div>
+    <div class="workshop-main-content">
+      <div class="left-column-intro">
+        <div class="info-card-container">
+          <div class="card-title-header"><i class="fas fa-gamepad"></i> Правила игры</div>
+          <p class="card-description-text">Сегодня вы не просто слушатели, а ИИ-операторы. Выполняйте квесты, используйте заклинания (промпты) и создавайте магию кода и дизайна.</p>
+          <ul class="audience-list-wrapper">
+            <li class="audience-tag-item"><i class="fas fa-scroll"></i> Изучаем теорию</li>
+            <li class="audience-tag-item"><i class="fas fa-magic"></i> Копируем промпты</li>
+            <li class="audience-tag-item"><i class="fas fa-trophy"></i> Проходим квесты</li>
+          </ul>
+        </div>
+        <div class="info-card-container">
+          <div class="card-title-header"><i class="fas fa-vial"></i> Формат обучения</div>
+          <p class="card-description-text">Максимум практики: живые демонстрации, разбор реальных кейсов и интерактивные задания.</p>
+          <div class="workshop-meta-info">
+            <div class="meta-item-box"><i class="fas fa-clock meta-icon-styled"></i> 1 час</div>
+            <div class="meta-item-box"><i class="fas fa-laptop-code meta-icon-styled"></i> Live Demo</div>
+          </div>
+        </div>
+      </div>
+      <div class="right-column-goals">
+        <div class="goal-step-item">
+          <div class="goal-icon-box"><i class="fas fa-bolt"></i></div>
+          <div class="goal-content-box">
+            <div class="goal-label-text">Миссия 1: Быстрый старт в разработке</div>
+            <div class="goal-subtext-info">Создание полноценных веб-страниц с нуля за считанные часы без глубоких знаний кода.</div>
+          </div>
+        </div>
+        <div class="goal-step-item">
+          <div class="goal-icon-box"><i class="fas fa-chart-pie"></i></div>
+          <div class="goal-content-box">
+            <div class="goal-label-text">Миссия 2: Профессиональная инфографика</div>
+            <div class="goal-subtext-info">Превращение сырых данных в эстетичный визуальный контент с помощью Gemini и NanoBanana.</div>
+          </div>
+        </div>
+        <div class="goal-step-item">
+          <div class="goal-icon-box"><i class="fas fa-brain"></i></div>
+          <div class="goal-content-box">
+            <div class="goal-label-text">Миссия 3: ИИ как напарник</div>
+            <div class="goal-subtext-info">Освоение навыка «вайб-кодинга» и итеративного взаимодействия с нейросетями для идеального результата.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-frame">
+  <div class="slide-root-container">
+    <div class="title-section-container">
+      <div class="title-tag-badge">Блок 1: Вайб-кодинг</div>
+      <h2 class="title-main-heading">Введение в «Vibe Coding»</h2>
+    </div>
+    <div class="content-layout-wrapper">
+      <div class="left-content-column">
+        <div class="vibe-feature-card">
+          <p class="vibe-intro-text">
+            <strong>Вайб-кодинг</strong> — это современный подход, где разработчик описывает желаемый результат на естественном языке, а ИИ берет на себя всю рутину написания кода.
+          </p>
+          <ul class="vibe-highlights-list">
+            <li class="vibe-highlight-item">
+              <div class="vibe-icon-wrapper"><i class="fas fa-comment-dots"></i></div>
+              <div class="vibe-item-content">
+                <div class="vibe-item-title">Естественный язык</div>
+                <div class="vibe-item-desc">Замена синтаксиса программирования на четкие инструкции и пожелания.</div>
+              </div>
+            </li>
+            <li class="vibe-highlight-item">
+              <div class="vibe-icon-wrapper"><i class="fas fa-sync-alt"></i></div>
+              <div class="vibe-item-content">
+                <div class="vibe-item-title">Сила итераций</div>
+                <div class="vibe-item-desc">Главное — не идеальный промпт с первого раза, а умение «докручивать» результат.</div>
+              </div>
+            </li>
+            <li class="vibe-highlight-item">
+              <div class="vibe-icon-wrapper"><i class="fas fa-bolt"></i></div>
+              <div class="vibe-item-content">
+                <div class="vibe-item-title">Скорость реализации</div>
+                <div class="vibe-item-desc">Создание функциональных прототипов за минуты вместо часов ручной верстки.</div>
+              </div>
+            </li>
+          </ul>
+          <div class="vibe-trend-badge"><i class="fas fa-chart-line"></i> Главный тренд разработки 2025–2026</div>
+        </div>
+      </div>
+      <div class="right-content-column">
+        <div class="image-visual-container">
+          <img alt="AI Coding Workspace" class="vibe-coding-image" src="https://habrastorage.org/getpro/habr/upload_files/fea/23b/69b/fea23b69b40094b23f4a4d2803e5217e.jpg"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-frame">
+  <div class="slide-root-container">
+    <div class="title-header-wrapper">
+      <div class="title-tag-label">Блок 1: Вайб-кодинг</div>
+      <h2 class="title-main-heading">Инструменты-напарники: Gemini, Grok, Perplexity</h2>
+    </div>
+    <div class="content-main-layout">
+      <div class="tools-comparison-row">
+        <div class="tool-info-card">
+          <div class="tool-header-block">
+            <div class="tool-icon-container"><i class="fas fa-brain"></i></div>
+            <div class="tool-name-text">Google Gemini</div>
+          </div>
+          <ul class="tool-feature-list">
+            <li class="tool-feature-item"><i class="fas fa-check"></i><span>Мощная мультимодальность и понимание длинного контекста</span></li>
+            <li class="tool-feature-item"><i class="fas fa-check"></i><span>Анализ скриншотов для верстки по визуальному референсу</span></li>
+            <li class="tool-feature-item"><i class="fas fa-check"></i><span>Удобный бесплатный доступ через Google AI Studio</span></li>
+          </ul>
+          <div class="tool-usecase-badge">Лучший для: Сложной логики и верстки по макету</div>
+        </div>
+        <div class="tool-info-card tool-card-item-grok">
+          <div class="tool-header-block">
+            <div class="tool-icon-container"><i class="fas fa-bolt"></i></div>
+            <div class="tool-name-text">Grok (xAI)</div>
+          </div>
+          <ul class="tool-feature-list">
+            <li class="tool-feature-item"><i class="fas fa-check"></i><span>Глубокое понимание актуальных веб-трендов и технологий</span></li>
+            <li class="tool-feature-item"><i class="fas fa-check"></i><span>Высокая скорость генерации рабочего кода</span></li>
+            <li class="tool-feature-item"><i class="fas fa-check"></i><span>Прямая интеграция с данными платформы X (Twitter)</span></li>
+          </ul>
+          <div class="tool-usecase-badge">Лучший для: Быстрых прототипов и трендовых дизайнов</div>
+        </div>
+        <div class="tool-info-card tool-card-item-perplexity">
+          <div class="tool-header-block">
+            <div class="tool-icon-container"><i class="fas fa-search"></i></div>
+            <div class="tool-name-text">Perplexity</div>
+          </div>
+          <ul class="tool-feature-list">
+            <li class="tool-feature-item"><i class="fas fa-check"></i><span>Интеллектуальный поиск решений в реальном времени</span></li>
+            <li class="tool-feature-item"><i class="fas fa-check"></i><span>Поиск самых свежих библиотек и документаций</span></li>
+            <li class="tool-feature-item"><i class="fas fa-check"></i><span>Сбор качественных референсов и лучших практик</span></li>
+          </ul>
+          <div class="tool-usecase-badge">Лучший для: Исследований и выбора инструментов</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-frame">
+  <div class="slide-root-container">
+    <div class="title-section-wrapper">
+      <div class="title-functional-tag">Блок 1: Вайб-кодинг</div>
+      <h2 class="title-main-heading">Идеальный промт для создания страниц</h2>
+    </div>
+    <div class="content-main-layout">
+      <div class="formula-grid-container">
+        <div class="prompt-component-card">
+          <div class="card-icon-wrapper"><i class="fas fa-user-tie"></i></div>
+          <div class="card-title-text">1. Роль</div>
+          <p class="card-description-text">Кем должен быть ИИ? Задайте экспертизу: «Ты опытный веб-дизайнер с фокусом на чистый код».</p>
+        </div>
+        <div class="prompt-component-card">
+          <div class="card-icon-wrapper"><i class="fas fa-ban"></i></div>
+          <div class="card-title-text">2. Ограничения</div>
+          <p class="card-description-text">Укажите границы: «Сделай просто, без сложных библиотек, выдай один файл».</p>
+        </div>
+        <div class="prompt-component-card">
+          <div class="card-icon-wrapper"><i class="fas fa-code"></i></div>
+          <div class="card-title-text">3. Интерактив</div>
+          <p class="card-description-text">Попробуйте скопировать код ниже, сохранить как .html и открыть в браузере!</p>
+        </div>
+      </div>
+      
+      <div style="display: flex; gap: 24px; flex: 1;">
+        <div class="template-section-box">
+          <span class="template-label-badge">Шаблон эффективного промта</span>
+          <div>
+            <span class="code-comment-line">// Роль и задача</span><br/>
+            Ты профессиональный веб-дизайнер. Создай <span class="code-key-text">[тип страницы]</span> с учетом этих пожеланий:<br/><br/>
+            <span class="code-comment-line">// Внешний вид</span><br/>
+            - Цвета: <span class="code-value-text">[укажите нужные цвета]</span><br/>
+            - Шрифты: <span class="code-value-text">[название шрифта]</span><br/>
+            - Содержание: <span class="code-value-text">[шапка, главный блок, подвал]</span><br/><br/>
+            Выдай готовый результат одним файлом.
+          </div>
+        </div>
+        
+        <div class="template-section-box" style="border-left-color: #6366F1;">
+          <span class="template-label-badge" style="color: #6366F1;">Пример: Магия CSS (Скопируй и запусти)</span>
+          <div>
+            <span class="code-comment-line">&lt;!-- Сохраните как index.html --&gt;</span><br/>
+            &lt;style&gt;<br/>
+            &nbsp;&nbsp;.neon-btn {<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;background: transparent; color: #0f0;<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;border: 2px solid #0f0; padding: 15px 30px;<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;box-shadow: 0 0 10px #0f0;<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp;transition: 0.3s; cursor: pointer;<br/>
+            &nbsp;&nbsp;}<br/>
+            &nbsp;&nbsp;.neon-btn:hover { background: #0f0; color: #000; }<br/>
+            &lt;/style&gt;<br/>
+            &lt;button class="neon-btn"&gt;Инициализация&lt;/button&gt;
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-frame">
+  <div class="slide-root-container">
+    <div class="title-section-container">
+      <div class="title-block-tag">Блок 1: Вайб-кодинг</div>
+      <h2 class="title-block-heading">Быстрая генерация веб-страниц</h2>
+    </div>
+    <div class="slide-content-description">
+      Эффективная стратегия разработки строится на поэтапном усложнении: от создания «скелета» до тонкой настройки анимаций и точечного исправления элементов.
+    </div>
+    <div class="strategy-columns-wrapper">
+      <div class="strategy-step-column">
+        <div class="strategy-step-card">
+          <div class="strategy-step-header">
+            <div class="strategy-step-icon"><i class="fas fa-layer-group"></i></div>
+            <div class="strategy-step-title">1. Каркас</div>
+          </div>
+          <ul class="strategy-step-list">
+            <li class="strategy-step-item"><i class="fas fa-chevron-right"></i> Начинайте с общей структуры страницы</li>
+            <li class="strategy-step-item"><i class="fas fa-chevron-right"></i> Определите главные зоны (шапка, основа, подвал)</li>
+            <li class="strategy-step-item"><i class="fas fa-chevron-right"></i> Не просите всё сразу в одном промте</li>
+          </ul>
+        </div>
+      </div>
+      <div class="strategy-step-column">
+        <div class="strategy-step-card">
+          <div class="strategy-step-header">
+            <div class="strategy-step-icon"><i class="fas fa-puzzle-piece"></i></div>
+            <div class="strategy-step-title">2. Секции</div>
+          </div>
+          <ul class="strategy-step-list">
+            <li class="strategy-step-item"><i class="fas fa-chevron-right"></i> Создавайте блоки по отдельности</li>
+            <li class="strategy-step-item"><i class="fas fa-chevron-right"></i> Сначала запросите базовую структуру</li>
+            <li class="strategy-step-item"><i class="fas fa-chevron-right"></i> Затем попросите добавить цвета и оформление</li>
+          </ul>
+        </div>
+      </div>
+      <div class="strategy-step-column">
+        <div class="strategy-step-card">
+          <div class="strategy-step-header">
+            <div class="strategy-step-icon alt-color"><i class="fas fa-wand-magic-sparkles"></i></div>
+            <div class="strategy-step-title">3. Тюнинг</div>
+          </div>
+          <ul class="strategy-step-list">
+            <li class="strategy-step-item"><i class="fas fa-chevron-right"></i> Добавляйте микро-анимации</li>
+            <li class="strategy-step-item"><i class="fas fa-chevron-right"></i> «Сделай кнопку больше»</li>
+            <li class="strategy-step-item"><i class="fas fa-chevron-right"></i> «Добавь эффекты при наведении»</li>
+          </ul>
+        </div>
+      </div>
+      <div class="strategy-step-column">
+        <div class="strategy-step-card">
+          <div class="strategy-step-header">
+            <div class="strategy-step-icon alt-color"><i class="fas fa-code-branch"></i></div>
+            <div class="strategy-step-title">4. Фиксы</div>
+          </div>
+          <ul class="strategy-step-list">
+            <li class="strategy-step-item"><i class="fas fa-chevron-right"></i> Описывайте конкретную деталь</li>
+            <li class="strategy-step-item"><i class="fas fa-chevron-right"></i> Указывайте только то, что нужно изменить</li>
+            <li class="strategy-step-item"><i class="fas fa-chevron-right"></i> Вносите точечные правки в дизайн</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer-note">
+      <i class="fas fa-lightbulb"></i>
+      <div class="slide-footer-text">Золотое правило: <span>используйте пошаговые итерации вместо одного гигантского запроса. Это снижает количество ошибок ИИ в 3 раза.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-frame">
+  <div class="slide-root-container">
+    <div class="title-section-wrapper">
+      <div class="title-tag-box">Блок 1: Вайб-кодинг</div>
+      <h2 class="title-heading-text">Типичные ошибки при вайб-кодинге</h2>
+    </div>
+    <div class="main-content-layout">
+      <div class="content-column-left">
+        <div class="error-card-item">
+          <div class="error-card-header">
+            <div class="error-card-icon"><i class="fas fa-comment-slash"></i></div>
+            <h3 class="error-card-title">Размытые формулировки</h3>
+          </div>
+          <div class="error-card-body">
+            <p class="error-card-description">Запрос «сделай лендинг красиво» заставляет ИИ фантазировать и выдавать случайный результат.</p>
+            <ul class="error-card-list">
+              <li class="list-item-row"><i class="fas fa-circle list-item-bullet"></i> Нет описания цветовой палитры</li>
+              <li class="list-item-row"><i class="fas fa-circle list-item-bullet"></i> Отсутствует структура блоков</li>
+            </ul>
+          </div>
+          <div class="error-card-footer">
+            <div class="error-card-fix">
+              <span class="fix-label">Решение</span>
+              <span class="fix-text">Используйте формулу: Роль + Детали + Стиль</span>
+            </div>
+          </div>
+        </div>
+        <div class="error-card-item">
+          <div class="error-card-header">
+            <div class="error-card-icon"><i class="fas fa-cubes"></i></div>
+            <h3 class="error-card-title">Попытка сделать всё сразу</h3>
+          </div>
+          <div class="error-card-body">
+            <p class="error-card-description">Генерация всего проекта одним промптом ведет к обрывам и потере логики в середине документа.</p>
+            <ul class="error-card-list">
+              <li class="list-item-row"><i class="fas fa-circle list-item-bullet"></i> Сложно отлаживать ошибки</li>
+              <li class="list-item-row"><i class="fas fa-circle list-item-bullet"></i> ИИ забывает начало контекста</li>
+            </ul>
+          </div>
+          <div class="error-card-footer">
+            <div class="error-card-fix">
+              <span class="fix-label">Решение</span>
+              <span class="fix-text">Создавайте секциями: Шапка, Основная часть, Подвал</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="content-column-right">
+        <div class="error-card-item">
+          <div class="error-card-header">
+            <div class="error-card-icon"><i class="fas fa-box-open"></i></div>
+            <h3 class="error-card-title">Отсутствие ограничений</h3>
+          </div>
+          <div class="error-card-body">
+            <p class="error-card-description">Без четких инструкций ИИ может усложнить код там, где достаточно самых простых и легких решений.</p>
+            <ul class="error-card-list">
+              <li class="list-item-row"><i class="fas fa-circle list-item-bullet"></i> Лишние элементы в проекте</li>
+              <li class="list-item-row"><i class="fas fa-circle list-item-bullet"></i> Результат становится трудноподдерживаемым</li>
+            </ul>
+          </div>
+          <div class="error-card-footer">
+            <div class="error-card-fix">
+              <span class="fix-label">Решение</span>
+              <span class="fix-text">Явно пишите: «Используй только базовый код без сложных библиотек»</span>
+            </div>
+          </div>
+        </div>
+        <div class="error-card-item">
+          <div class="error-card-header">
+            <div class="error-card-icon"><i class="fas fa-mobile-screen-button"></i></div>
+            <h3 class="error-card-title">Игнорирование мобильности</h3>
+          </div>
+          <div class="error-card-body">
+            <p class="error-card-description">Если не указать требования к адаптивности, ИИ создаст дизайн, который «развалится» на смартфонах.</p>
+            <ul class="error-card-list">
+              <li class="list-item-row"><i class="fas fa-circle list-item-bullet"></i> Отсутствие мобильной версии</li>
+              <li class="list-item-row"><i class="fas fa-circle list-item-bullet"></i> Неудобные размеры элементов</li>
+            </ul>
+          </div>
+          <div class="error-card-footer">
+            <div class="error-card-fix">
+              <span class="fix-label">Решение</span>
+              <span class="fix-text">Добавьте фразу: «Сделай так, чтобы хорошо смотрелось на мобильном»</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-frame">
+  <div class="slide-root-container">
+    <div class="title-section-wrapper">
+      <div class="title-functional-tag">Блок 2: Инфографика</div>
+      <h2 class="title-main-heading">Мастерство создания инфографики</h2>
+      <p class="title-sub-description">Переход к визуализации данных с помощью ИИ: как превращать сухие цифры в эстетичный и понятный графический контент.</p>
+    </div>
+    <div class="main-content-layout">
+      <div class="cards-grid-container">
+        <div class="infographic-feature-card">
+          <div class="card-icon-wrapper"><i class="fas fa-chart-line"></i></div>
+          <h3 class="card-content-title">Данные в контексте</h3>
+          <p class="card-content-text">ИИ помогает не просто рисовать графики, а находить и подсвечивать главные смыслы в массивах информации.</p>
+        </div>
+        <div class="infographic-feature-card">
+          <div class="card-icon-wrapper"><i class="fas fa-bolt"></i></div>
+          <h3 class="card-content-title">Скорость и итерации</h3>
+          <p class="card-content-text">Создание сложных схем и отчетов теперь занимает минуты, а не часы кропотливой ручной работы.</p>
+        </div>
+        <div class="infographic-feature-card">
+          <div class="card-icon-wrapper"><i class="fas fa-palette"></i></div>
+          <h3 class="card-content-title">Дизайн без дизайнера</h3>
+          <p class="card-content-text">Автоматическое соблюдение правил композиции и цветовой гармонии по вашему текстовому запросу.</p>
+        </div>
+      </div>
+      <div class="transition-accent-bar">
+        <div class="accent-bar-label">Фокус блока:</div>
+        <div class="accent-bar-content">От «просто картинки» к профессиональному визуальному сторителлингу с использованием Gemini и NanoBanana 2.</div>
+        <i class="fas fa-arrow-right accent-bar-icon"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-frame">
+  <div class="slide-root-container">
+    <div class="title-section-wrapper">
+      <div class="title-tag-label">Блок 2: Мастерство инфографики</div>
+      <h2 class="title-main-heading">Инструменты: Gemini и NanoBanana 2</h2>
+    </div>
+    <div class="main-content-wrapper" style="padding: 0 60px 40px 60px; display: flex; flex-direction: column; flex: 1;">
+      <p class="summary-description-text">Обзор возможностей специализированных сервисов для генерации инфографики и визуальных артефактов на основе документов и таблиц.</p>
+      <div class="tools-comparison-row" style="display: flex; gap: 30px; flex: 1;">
+        <div class="tool-card-column">
+          <div class="tool-card-container">
+            <div class="tool-card-header" style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+              <div class="tool-icon-box" style="width: 56px; height: 56px; background-color: rgba(99, 102, 241, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #6366F1; font-size: 24px;"><i class="fas fa-wand-magic-sparkles"></i></div>
+              <div class="tool-name-text" style="font-size: 24px; font-weight: 700;">Google Gemini</div>
+            </div>
+            <ul class="tool-feature-list" style="list-style: none; display: flex; flex-direction: column; gap: 16px;">
+              <li class="tool-feature-item" style="display: flex; gap: 12px; font-size: 16px;"><i class="fas fa-check-circle feature-check-icon"></i><div>Генерация сложной инфографики с современным чистым дизайном.</div></li>
+              <li class="tool-feature-item" style="display: flex; gap: 12px; font-size: 16px;"><i class="fas fa-check-circle feature-check-icon"></i><div>Продвинутая обработка структурированных данных (JSON, таблицы, CSV).</div></li>
+              <li class="tool-feature-item" style="display: flex; gap: 12px; font-size: 16px;"><i class="fas fa-check-circle feature-check-icon"></i><div>Высокая точность при работе с кириллицей и спецификой русского языка.</div></li>
+              <li class="tool-feature-item" style="display: flex; gap: 12px; font-size: 16px;"><i class="fas fa-check-circle feature-check-icon"></i><div>Интеграция с Google AI Studio для итеративной доработки визуалов.</div></li>
+            </ul>
+          </div>
+        </div>
+        <div class="tool-card-column">
+          <div class="tool-card-container">
+            <div class="tool-card-header" style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+              <div class="tool-icon-box secondary" style="width: 56px; height: 56px; background-color: rgba(16, 185, 129, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #10B981; font-size: 24px;"><i class="fas fa-layer-group"></i></div>
+              <div class="tool-name-text" style="font-size: 24px; font-weight: 700;">NanoBanana 2</div>
+            </div>
+            <ul class="tool-feature-list" style="list-style: none; display: flex; flex-direction: column; gap: 16px;">
+              <li class="tool-feature-item" style="display: flex; gap: 12px; font-size: 16px;"><i class="fas fa-check-circle feature-check-icon"></i><div>Специализированный инструмент для создания профессиональной инфографики.</div></li>
+              <li class="tool-feature-item" style="display: flex; gap: 12px; font-size: 16px;"><i class="fas fa-check-circle feature-check-icon"></i><div>Возможность точечного редактирования отдельных блоков элементов без перезапуска.</div></li>
+              <li class="tool-feature-item" style="display: flex; gap: 12px; font-size: 16px;"><i class="fas fa-check-circle feature-check-icon"></i><div>Автоматическое преобразование длинных документов в визуальные истории.</div></li>
+              <li class="tool-feature-item" style="display: flex; gap: 12px; font-size: 16px;"><i class="fas fa-check-circle feature-check-icon"></i><div>Интуитивно понятный интерфейс для быстрой настройки стилей и сеток.</div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-frame">
+  <div class="cyrillic-slide-root">
+    <div class="title-header-container">
+      <div class="title-tag-label">Блок 2: Мастерство инфографики</div>
+      <h2 class="title-main-heading">Секреты работы с кириллицей и точностью</h2>
+    </div>
+    <div class="cyrillic-layout-wrapper">
+      <div class="cyrillic-left-column">
+        <div class="cyrillic-content-card">
+          <div class="cyrillic-card-header">
+            <div class="cyrillic-card-icon"><i class="fas fa-code"></i></div>
+            <div class="cyrillic-card-title">Техническая база</div>
+          </div>
+          <ul class="cyrillic-feature-list">
+            <li class="cyrillic-list-item">
+              <i class="fas fa-check cyrillic-check-icon"></i>
+              <span>Всегда указывайте кодировку <strong>UTF-8</strong> в мета-тегах для предотвращения «кракозябр».</span>
+            </li>
+            <div class="cyrillic-code-snippet">&lt;meta charset="UTF-8"&gt;</div>
+            <li class="cyrillic-list-item">
+              <i class="fas fa-check cyrillic-check-icon"></i>
+              <span>Явно требуйте в промпте: <strong>«Используй только кириллические шрифты»</strong>.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="cyrillic-content-card">
+          <div class="cyrillic-card-header">
+            <div class="cyrillic-card-icon"><i class="fas fa-font"></i></div>
+            <div class="cyrillic-card-title">Выбор шрифтов</div>
+          </div>
+          <ul class="cyrillic-feature-list">
+            <li class="cyrillic-list-item">
+              <i class="fas fa-check cyrillic-check-icon"></i>
+              <span>Используйте проверенные шрифты с полной поддержкой кириллицы:</span>
+            </li>
+          </ul>
+          <div class="cyrillic-font-badges">
+            <span class="cyrillic-font-tag">Roboto</span>
+            <span class="cyrillic-font-tag">Montserrat</span>
+            <span class="cyrillic-font-tag">Open Sans</span>
+            <span class="cyrillic-font-tag">Inter</span>
+            <span class="cyrillic-font-tag">PT Sans</span>
+          </div>
+          <div class="cyrillic-code-snippet">font-family: 'Roboto', sans-serif;</div>
+        </div>
+      </div>
+      <div class="cyrillic-right-column">
+        <div class="cyrillic-content-card">
+          <div class="cyrillic-card-header">
+            <div class="cyrillic-card-icon"><i class="fas fa-spell-check"></i></div>
+            <div class="cyrillic-card-title">Орфографическая грамотность</div>
+          </div>
+          <ul class="cyrillic-feature-list">
+            <li class="cyrillic-list-item">
+              <i class="fas fa-check cyrillic-check-icon"></i>
+              <span>Передавайте ИИ финальный текст целиком, чтобы он не перефразировал его.</span>
+            </li>
+            <li class="cyrillic-list-item">
+              <i class="fas fa-check cyrillic-check-icon"></i>
+              <span>Используйте строгую инструкцию для сохранения структуры:</span>
+            </li>
+          </ul>
+          <div class="cyrillic-quote-box">«Не изменяй предоставленный текст, только оформи его визуально».</div>
+        </div>
+        <div class="cyrillic-content-card">
+          <div class="cyrillic-card-header">
+            <div class="cyrillic-card-icon"><i class="fas fa-user-shield"></i></div>
+            <div class="cyrillic-card-title">Контроль качества</div>
+          </div>
+          <ul class="cyrillic-feature-list">
+            <li class="cyrillic-list-item"><i class="fas fa-check cyrillic-check-icon"></i><span><strong>Отдельный промпт:</strong> попросите ИИ проверить итоговый результат на опечатки.</span></li>
+            <li class="cyrillic-list-item"><i class="fas fa-check cyrillic-check-icon"></i><span><strong>Визуальный тест:</strong> проверьте отображение символов «й», «ё», «щ» в браузере.</span></li>
+            <li class="cyrillic-list-item"><i class="fas fa-check cyrillic-check-icon"></i><span><strong>Ручная правка:</strong> критически важные заголовки проверяйте лично.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-frame">
+  <div class="slide-root-container">
+    <div class="title-section-wrapper">
+      <div class="title-tag-block">Блок 2: Мастерство инфографики</div>
+      <h2 class="title-main-heading">Пошаговый алгоритм создания</h2>
+    </div>
+    <div class="algorithm-grid-container">
+      <div class="step-item-card">
+        <div class="step-badge-indicator">Шаг 01</div>
+        <div class="step-icon-box"><i class="fas fa-search"></i></div>
+        <h3 class="step-title-text">Референсы</h3>
+        <ul class="step-list-wrapper">
+          <li class="step-list-item"><i class="fas fa-check step-list-bullet"></i><span>Найдите 2-3 примера в нужном вам стиле</span></li>
+          <li class="step-list-item"><i class="fas fa-check step-list-bullet"></i><span>Опишите стиль: цвета, шрифты, компоновка</span></li>
+          <li class="step-list-item"><i class="fas fa-check step-list-bullet"></i><span>Загрузите скриншоты для анализа ИИ</span></li>
+        </ul>
+      </div>
+      <div class="step-item-card">
+        <div class="step-badge-indicator">Шаг 02</div>
+        <div class="step-icon-box"><i class="fas fa-terminal"></i></div>
+        <h3 class="step-title-text">Задание</h3>
+        <ul class="step-list-wrapper">
+          <li class="step-list-item"><i class="fas fa-check step-list-bullet"></i><span>Определите цель и количество секций</span></li>
+          <li class="step-list-item"><i class="fas fa-check step-list-bullet"></i><span>Задайте цветовую схему и шрифты</span></li>
+          <li class="step-list-item"><i class="fas fa-check step-list-bullet"></i><span>Укажите тип данных (сравнение, процесс)</span></li>
+        </ul>
+      </div>
+      <div class="step-item-card">
+        <div class="step-badge-indicator">Шаг 03</div>
+        <div class="step-icon-box"><i class="fas fa-database"></i></div>
+        <h3 class="step-title-text">Данные</h3>
+        <ul class="step-list-wrapper">
+          <li class="step-list-item"><i class="fas fa-check step-list-bullet"></i><span>Подготовьте текст или таблицу данных</span></li>
+          <li class="step-list-item"><i class="fas fa-check step-list-bullet"></i><span>Выделите главные и вспомогательные цифры</span></li>
+          <li class="step-list-item"><i class="fas fa-check step-list-bullet"></i><span>Загрузите файл или вставьте текст в чат</span></li>
+        </ul>
+      </div>
+      <div class="step-item-card">
+        <div class="step-badge-indicator">Шаг 04</div>
+        <div class="step-icon-box"><i class="fas fa-sync-alt"></i></div>
+        <h3 class="step-title-text">Итерации</h3>
+        <ul class="step-list-wrapper">
+          <li class="step-list-item"><i class="fas fa-check step-list-bullet"></i><span>Давайте конкретную обратную связь по правкам</span></li>
+          <li class="step-list-item"><i class="fas fa-check step-list-bullet"></i><span>«Сделай заголовок крупнее» или «Смени цвет»</span></li>
+          <li class="step-list-item"><i class="fas fa-check step-list-bullet"></i><span>Сохраняйте промежуточные версии проекта</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="algorithm-footer-note">
+      <i class="fas fa-lightbulb" style="color: #10B981;"></i>
+      <span class="algorithm-footer-text">Совет: Не просите ИИ переделывать всё сразу — работайте над конкретными элементами для лучшего контроля результата.</span>
+    </div>
+  </div>
+</div>
+
+<div class="slide-frame">
+  <div class="slide-root-container">
+    <div class="title-section-wrapper">
+      <div class="title-tag-element">Блок 2: Инфографика</div>
+      <h2 class="title-heading-element">Редактирование и чек-лист качества</h2>
+    </div>
+    <div class="main-content-wrapper">
+      <div class="left-editor-column">
+        <div class="content-card-block">
+          <div class="card-header-group">
+            <div class="card-icon-box"><i class="fas fa-edit"></i></div>
+            <h3 class="card-title-text">Правка инфографики в NanoBanana</h3>
+          </div>
+          <ul class="instruction-list-container">
+            <li class="instruction-item-row">
+              <div class="instruction-number-bullet">1</div>
+              <div class="instruction-content-box">
+                <span class="instruction-label-text">Выбор контекста</span>
+                <span class="instruction-description-text">Выберите конкретный блок или секцию инфографики и нажмите кнопку редактирования. Не пытайтесь править всё сразу.</span>
+              </div>
+            </li>
+            <li class="instruction-item-row">
+              <div class="instruction-number-bullet">2</div>
+              <div class="instruction-content-box">
+                <span class="instruction-label-text">Точечный запрос</span>
+                <span class="instruction-description-text">Опишите изменения только для этого блока, чтобы ИИ не затронул остальную структуру.</span>
+                <div class="prompt-snippet-box">«В блоке со статистикой: сделай заголовок крупнее и выдели его красным цветом»</div>
+              </div>
+            </li>
+            <li class="instruction-item-row">
+              <div class="instruction-number-bullet">3</div>
+              <div class="instruction-content-box">
+                <span class="instruction-label-text">Сохранение версий</span>
+                <span class="instruction-description-text">Всегда сохраняйте промежуточный результат перед внесением радикальных изменений в дизайн.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="right-checklist-column">
+        <div class="content-card-block">
+          <div class="card-header-group">
+            <div class="card-icon-box"><i class="fas fa-check-double"></i></div>
+            <h3 class="card-title-text">Профессиональный результат</h3>
+          </div>
+          <ul class="checklist-items-container">
+            <li class="checklist-item-entry">
+              <i class="fas fa-circle-check checklist-check-icon"></i>
+              <div class="checklist-text-content">Единая цветовая палитра<div class="checklist-subtext-note">Используйте не более 3-4 гармонирующих цветов</div></div>
+            </li>
+            <li class="checklist-item-entry">
+              <i class="fas fa-circle-check checklist-check-icon"></i>
+              <div class="checklist-text-content">Иерархия шрифтов<div class="checklist-subtext-note">Четкое различие: заголовок / подзаголовок / текст</div></div>
+            </li>
+            <li class="checklist-item-entry">
+              <i class="fas fa-circle-check checklist-check-icon"></i>
+              <div class="checklist-text-content">Баланс пространства<div class="checklist-subtext-note">Достаточно «белого пространства» для легкого чтения</div></div>
+            </li>
+            <li class="checklist-item-entry">
+              <i class="fas fa-circle-check checklist-check-icon"></i>
+              <div class="checklist-text-content">Визуализация данных<div class="checklist-subtext-note">Цифры переведены в графики, а не просто перечислены</div></div>
+            </li>
+            <li class="checklist-item-entry">
+              <i class="fas fa-circle-check checklist-check-icon"></i>
+              <div class="checklist-text-content">Адаптивность форматов<div class="checklist-subtext-note">Проверка отображения на различных устройствах</div></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-frame">
+  <div class="workshop-slide-root">
+    <div class="title-section-container">
+      <div class="title-tag-label">Блок 3: Практика</div>
+      <h2 class="title-main-heading">Игровые квесты: Ваша очередь создавать</h2>
+    </div>
+    <div class="workshop-content-wrapper">
+      <div class="workshop-timeline-column">
+        <div class="workshop-schedule-card">
+          <div class="workshop-card-icon-box"><i class="fas fa-user-astronaut"></i></div>
+          <div class="workshop-card-text-content">
+            <span class="workshop-card-time-badge">Квест 1</span>
+            <h3 class="workshop-card-title">Вайб-кодинг: Кибер-визитка</h3>
+            <p class="workshop-card-description">Создайте HTML-страницу о себе в стиле киберпанк. Используйте любой ИИ-инструмент. Скопируйте промпт ниже и вставьте свои данные.</p>
+            <div class="quest-code-box">Ты крутой frontend-разработчик. Создай HTML страницу-визитку в стиле киберпанк. Я [Ваше Имя], моя суперспособность — [Ваш Навык]. Добавь неоновые свечения, анимацию при наведении и темный фон. Сделай всё в одном файле.</div>
+          </div>
+        </div>
+      </div>
+      <div class="workshop-timeline-column">
+        <div class="workshop-schedule-card">
+          <div class="workshop-card-icon-box"><i class="fas fa-rocket"></i></div>
+          <div class="workshop-card-text-content">
+            <span class="workshop-card-time-badge">Квест 2</span>
+            <h3 class="workshop-card-title">NanoBanana: Выживание на Марсе</h3>
+            <p class="workshop-card-description">Сгенерируйте инфографику на тему колонизации Марса. Научитесь управлять блоками данных и визуальным стилем.</p>
+            <div class="quest-code-box">Сгенерируй инфографику "Инструкция по выживанию на Марсе". Цветовая палитра: марсианский красный, глубокий космос. Блоки: 1) Необходимая экипировка (скафандр, кислород) 2) Состав атмосферы 3) Распорядок дня колониста.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="workshop-footer-note">
+      <i class="fas fa-gamepad"></i>
+      <span>Победители квестов смогут показать свои результаты на большом экране!</span>
+    </div>
+  </div>
+</div>
+
+<div class="slide-frame">
+  <div class="slide-root-container">
+    <div class="title-header-wrapper">
+      <div class="title-tag-label">Итоги воркшопа</div>
+      <h2 class="title-main-heading">Ключевые инсайты для участников</h2>
+    </div>
+    <div class="insight-content-main">
+      <div class="insight-row-top">
+        <div class="insight-summary-card">
+          <div class="insight-icon-container"><i class="fas fa-rocket insight-icon-element"></i></div>
+          <div class="insight-text-title">ИИ как усилитель</div>
+          <div class="insight-text-description">Нейросети — это не замена человеку, а <span class="insight-highlight-text">мощный экзоскелет</span> для ваших навыков, ускоряющий рутину в разы.</div>
+        </div>
+        <div class="insight-summary-card">
+          <div class="insight-icon-container"><i class="fas fa-terminal insight-icon-element"></i></div>
+          <div class="insight-text-title">Понятное задание важнее технических навыков</div>
+          <div class="insight-text-description"><span class="insight-highlight-text">80% успеха</span> зависит от четкой постановки задачи: роли, ограничений и деталей контекста.</div>
+        </div>
+        <div class="insight-summary-card">
+          <div class="insight-icon-container"><i class="fas fa-arrows-rotate insight-icon-element"></i></div>
+          <div class="insight-text-title">Сила итераций</div>
+          <div class="insight-text-description">Не ждите идеала с первого раза. <span class="insight-success-text">Точечные правки</span> и диалог с ИИ дают лучший финальный результат.</div>
+        </div>
+      </div>
+      <div class="insight-row-bottom">
+        <div class="insight-summary-card">
+          <div class="insight-icon-container"><i class="fas fa-font insight-icon-element"></i></div>
+          <div class="insight-text-title">Специфика кириллицы</div>
+          <div class="insight-text-description">Русский язык требует <span class="insight-highlight-text">явного указания</span> в промпте, подключения правильных шрифтов и ручной проверки.</div>
+        </div>
+        <div class="insight-summary-card">
+          <div class="insight-icon-container"><i class="fas fa-layer-group insight-icon-element"></i></div>
+          <div class="insight-text-title">От простого к сложному</div>
+          <div class="insight-text-description">Начинайте с <span class="insight-success-text">базовой структуры</span> и постепенно наращивайте детализацию, анимации и логику.</div>
+        </div>
+      </div>
+      <div class="insight-footer-note">
+        <i class="fas fa-lightbulb" style="color: #F59E0B;"></i>
+        <p class="insight-footer-text">Главный секрет: не бойтесь экспериментировать. «Вайб-кодинг» — это навык, который оттачивается только на практике.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
